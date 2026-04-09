@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE NIGHT PARTY — X運用マニュアル</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+JP:wght@300;400;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a25;
+    --bg-card-hover: #22222f;
+    --accent-gold: #c9a84c;
+    --accent-gold-dim: #8a6f2e;
+    --accent-red: #8b2232;
+    --accent-red-bright: #c0354d;
+    --text-primary: #e8e4dc;
+    --text-secondary: #9a968e;
+    --text-dim: #5a5750;
+    --border: #2a2a35;
+    --border-gold: rgba(201, 168, 76, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ---- Background Texture ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(139, 34, 50, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    border: 1px solid var(--border-gold);
+    padding: 6px 20px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeDown 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 6vw, 48px);
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeDown 0.8s 0.4s forwards;
+  }
+
+  .hero h1 span {
+    color: var(--accent-gold);
+  }
+
+  .hero-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--accent-red-bright);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeDown 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeDown 0.8s 0.8s forwards;
+  }
+
+  /* ---- Section ---- */
+  .section {
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s forwards;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.3s; }
+  .section:nth-child(3) { animation-delay: 0.4s; }
+  .section:nth-child(4) { animation-delay: 0.5s; }
+  .section:nth-child(5) { animation-delay: 0.6s; }
+  .section:nth-child(6) { animation-delay: 0.7s; }
+  .section:nth-child(7) { animation-delay: 0.8s; }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent-gold-dim);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: -10px;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+
+  .section-title-jp {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  /* ---- Card ---- */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-gold);
+  }
+
+  .card-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold-dim);
+  }
+
+  /* ---- Role Cards ---- */
+  .role-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .role-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    border-left: 3px solid var(--accent-gold-dim);
+    transition: all 0.3s ease;
+  }
+
+  .role-card:hover {
+    border-left-color: var(--accent-gold);
+    background: var(--bg-card-hover);
+  }
+
+  .role-card.leader { border-left-color: var(--accent-gold); }
+  .role-card.front { border-left-color: var(--accent-red-bright); }
+  .role-card.recon { border-left-color: #4a7c8b; }
+
+  .role-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+
+  .role-card.leader .role-name { color: var(--accent-gold); }
+  .role-card.front .role-name { color: var(--accent-red-bright); }
+  .role-card.recon .role-name { color: #4a7c8b; }
+
+  .role-title {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .role-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .role-tool {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent-gold);
+    border: 1px solid var(--border-gold);
+    padding: 2px 10px;
+    border-radius: 2px;
+    margin-top: 10px;
+    margin-right: 6px;
+  }
+
+  /* ---- Flow ---- */
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .flow-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent-gold-dim);
+    min-width: 36px;
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .flow-content h4 {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .flow-content p {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .flow-arrow {
+    text-align: center;
+    color: var(--accent-gold-dim);
+    opacity: 0.4;
+    font-size: 18px;
+    margin: -8px 0 12px 18px;
+  }
+
+  /* ---- Candidate List ---- */
+  .candidate-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .candidate-item:hover {
+    border-color: var(--border-gold);
+    background: var(--bg-card-hover);
+  }
+
+  .candidate-at {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    min-width: 200px;
+  }
+
+  .candidate-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .candidate-rec {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-red-bright);
+    border: 1px solid var(--accent-red);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ---- Theme Tags ---- */
+  .theme-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .theme-tag {
+    font-size: 13px;
+    padding: 8px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+  }
+
+  .theme-tag:hover {
+    border-color: var(--accent-gold-dim);
+    color: var(--accent-gold);
+  }
+
+  /* ---- Rules ---- */
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .rule-item:last-child { border-bottom: none; }
+
+  .rule-icon {
+    font-size: 16px;
+    min-width: 24px;
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .rule-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .rule-text strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  /* ---- Footer ---- */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  .footer .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent-gold-dim);
+    margin-bottom: 8px;
+  }
+
+  /* ---- Animations ---- */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 600px) {
+    .candidate-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .candidate-at { min-width: auto; }
+    .candidate-rec { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="hero-badge">Confidential Manual</div>
+    <h1>THE <span>NIGHT</span> PARTY</h1>
+    <div class="hero-sub">X（旧Twitter）社会派アカウント運用マニュアル</div>
+    <p class="hero-desc">社会が見て見ぬふりをする不条理を、夜の闇から照らし出す。<br>——「危ない夜会」社会派プロジェクト始動。</p>
+  </div>
+
+  <!-- ===== 1. MISSION ===== -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <div class="section-title">MISSION</div>
+    <div class="section-title-jp">ミッション</div>
+
+    <div class="card">
+      <p>日本社会に蔓延する「やったもん勝ち」の不条理に対して、THE NIGHT PARTYの世界観を纏いながら声を上げる。Instagramの本アカウント（@theni.ghtparty）とは独立したX専用アカウントとして運用し、最終的にはULTRIXブランドへの流入を狙う。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">扱うテーマ例</div>
+      <div class="theme-tags">
+        <span class="theme-tag">親権問題の男女不平等</span>
+        <span class="theme-tag">警察の不作為</span>
+        <span class="theme-tag">生活保護の不正受給</span>
+        <span class="theme-tag">自己破産・債務整理の悪用</span>
+        <span class="theme-tag">制度の抜け穴</span>
+        <span class="theme-tag">行政の怠慢</span>
+        <span class="theme-tag">ブラック企業</span>
+        <span class="theme-tag">教育格差</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. ACCOUNT ===== -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <div class="section-title">ACCOUNT</div>
+    <div class="section-title-jp">アカウント候補</div>
+
+    <div class="candidate-item">
+      <span class="candidate-at">@nightparty_voice</span>
+      <span class="candidate-desc">夜会の声 — シンプルで覚えやすい</span>
+    </div>
+    <div class="candidate-item">
+      <span class="candidate-at">@yonokoe_np</span>
+      <span class="candidate-desc">世の声×夜の声のダブルミーニング</span>
+      <span class="candidate-rec">推奨</span>
+    </div>
+    <div class="candidate-item">
+      <span class="candidate-at">@abunai_shinjitsu</span>
+      <span class="candidate-desc">危ない真実 — 「危ない夜会」との親和性</span>
+    </div>
+    <div class="candidate-item">
+      <span class="candidate-at">@the_nightcourt</span>
+      <span class="candidate-desc">夜の法廷 — 不条理を裁く英語コンセプト</span>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-label">プロフィール文（案）</div>
+      <p style="font-style: italic; color: var(--text-primary);">「社会が見て見ぬふりをする不条理を、夜の闇から照らし出す。親権・警察・制度——"やったもん勝ち"の世界に問いを投げる。」</p>
+      <p style="margin-top: 8px; font-size: 12px; color: var(--text-dim);">※ THE NIGHT PARTY 関連アカウントであることを明記</p>
+    </div>
+  </div>
+
+  <!-- ===== 3. MEMBERS ===== -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <div class="section-title">MEMBERS</div>
+    <div class="section-title-jp">構成員と役割</div>
+
+    <div class="role-grid">
+
+      <div class="role-card leader">
+        <div class="role-name">光強</div>
+        <div class="role-title">LEADER / CREATIVE DIRECTOR</div>
+        <p>投稿テーマの決定と全体の方向性をコントロール。Claude Codeを使ったニュース収集と投稿文の自動生成、画像・グラフィック制作も担当。最終的な投稿承認権限を持ち、ULTRIXへの導線設計を統括する。</p>
+        <span class="role-tool">Claude Code</span>
+        <span class="role-tool">Canva</span>
+        <span class="role-tool">X投稿承認</span>
+      </div>
+
+      <div class="role-card front">
+        <div class="role-name">ひろ氏</div>
+        <div class="role-title">FRONT OPERATOR / X運用担当</div>
+        <p>Xアカウントの「顔」として活動。光強が作成した投稿のアップ、トレンドチェック、引用RT、リプライ対応など日常の運用全般を担う。フォロワーとのコミュニケーションでアカウントの温度感を保つ重要な役割。</p>
+        <span class="role-tool">X（スマホ/PC）</span>
+        <span class="role-tool">グループLINE</span>
+      </div>
+
+      <div class="role-card recon">
+        <div class="role-name">ZUMI</div>
+        <div class="role-title">FIELD RECON / ネタ偵察</div>
+        <p>出張先や移動中にスマホだけで完結する役割。ニュース記事やSNSで見つけた不条理ネタのURLをグループLINEに投げる。街中で見かけた理不尽な状況のスマホ写真撮影も。投稿の反応チェックと雰囲気の報告も担当。</p>
+        <span class="role-tool">スマホのみ</span>
+        <span class="role-tool">グループLINE</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 4. WORKFLOW ===== -->
+  <div class="section">
+    <div class="section-number">04</div>
+    <div class="section-title">WORKFLOW</div>
+    <div class="section-title-jp">週間運用フロー</div>
+
+    <div class="card">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>ネタ収集（ZUMI＋光強）</h4>
+          <p>ZUMIがスマホで見つけた記事・写真をグループLINEに投下。光強もClaude Codeで自動収集したニュースを確認。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>テーマ決定（光強）</h4>
+          <p>週のテーマを選定。例：「今週は親権問題」「今週は警察の不作為」など。グループLINEで共有。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>投稿制作（光強）</h4>
+          <p>Claude Codeで投稿文を生成。必要に応じてCanva等で画像も作成。完成した投稿をグループLINEに送付。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>投稿＆運用（ひろ氏）</h4>
+          <p>光強の承認後、Xに投稿。リプライ対応、引用RT、トレンド便乗投稿なども随時実施。反応をグループLINEに報告。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h4>振り返り（全員）</h4>
+          <p>週末にグループLINEで反応が良かった投稿・悪かった投稿を共有。次週のテーマ案を出し合う。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. POSTING RULES ===== -->
+  <div class="section">
+    <div class="section-number">05</div>
+    <div class="section-title">RULES</div>
+    <div class="section-title-jp">投稿ルール</div>
+
+    <div class="card">
+      <div class="rule-item">
+        <div class="rule-icon">⚔️</div>
+        <div class="rule-text"><strong>攻撃するのは「制度」と「仕組み」</strong>であり、特定の個人を名指しで攻撃しない。問題は人ではなくシステムにあるというスタンスを一貫させる。</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">📐</div>
+        <div class="rule-text"><strong>感情論ではなくファクトベース。</strong>統計データ、実例、法律の条文など根拠を示す。「怒り」は共感を呼ぶが、「データ」は説得力を持つ。</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🌙</div>
+        <div class="rule-text"><strong>THE NIGHT PARTYの世界観を維持。</strong>ダーク・知的・ミステリアスなトーンで。安っぽい煽りや下品な表現は使わない。</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🔒</div>
+        <div class="rule-text"><strong>個人情報は絶対に出さない。</strong>光強・ひろ氏・ZUMIの本名、所属、所在地などは一切記載しない。秘密結社としての匿名性を徹底する。</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🔄</div>
+        <div class="rule-text"><strong>投稿頻度は週3〜5回を目安に。</strong>無理に毎日投稿せず、質を重視。タイムリーなネタがあれば臨時投稿も可。</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🚫</div>
+        <div class="rule-text"><strong>炎上目的の投稿は禁止。</strong>議論を呼ぶのは良いが、ヘイトや差別的表現は絶対NG。アカウント凍結リスクを常に意識する。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. TOOLS ===== -->
+  <div class="section">
+    <div class="section-number">06</div>
+    <div class="section-title">TOOLS</div>
+    <div class="section-title-jp">使用ツール一覧</div>
+
+    <div class="card">
+      <ul>
+        <li><strong>X（旧Twitter）</strong> — メイン投稿プラットフォーム</li>
+        <li><strong>グループLINE</strong> — メンバー間の連絡・ネタ共有・投稿承認</li>
+        <li><strong>Claude Code</strong> — ニュース収集と投稿文の自動生成（光強が操作）</li>
+        <li><strong>Canva</strong> — 投稿用画像・グラフィック作成（光強が操作）</li>
+        <li><strong>Googleドライブ</strong> — マニュアルや素材の共有保管場所</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 7. SHARING ===== -->
+  <div class="section">
+    <div class="section-number">07</div>
+    <div class="section-title">HOW TO SHARE</div>
+    <div class="section-title-jp">このマニュアルの共有方法</div>
+
+    <div class="card">
+      <div class="card-label">Googleドライブで共有（推奨）</div>
+      <ul>
+        <li>このHTMLファイルをGoogleドライブにアップロード</li>
+        <li>ファイルを右クリック →「共有」→「リンクを知っている全員」に変更</li>
+        <li>共有リンクをコピーしてグループLINEに貼り付け</li>
+        <li>ひろ氏・ZUMIはスマホのブラウザで閲覧可能</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-label">LINEに直接送る場合</div>
+      <ul>
+        <li>HTMLファイルをLINEのトークに直接送信</li>
+        <li>受信者はファイルをタップ → ブラウザで開く</li>
+        <li>※ 端末によっては開けない場合があるため、Googleドライブ経由を推奨</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <div class="logo-text">THE NIGHT PARTY</div>
+    <p>CONFIDENTIAL — FOR MEMBERS ONLY</p>
+    <p style="margin-top: 8px; font-size: 11px;">2026.04</p>
+  </div>
+
+</div>
+
+</body>
+</html>
